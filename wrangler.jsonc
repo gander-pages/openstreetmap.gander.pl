@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "openstreetmap-gander-pl",
+  "compatibility_date": "2026-12-01",
+  // The alias osm.gander.pl is a Cloudflare Redirect Rule, not a route of this Worker (see README).
+  "routes": [{ "pattern": "openstreetmap.gander.pl", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
