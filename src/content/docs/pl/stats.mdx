@@ -1,0 +1,68 @@
+---
+title: Statystyki
+description: Zestawy zmian, aktywność w czasie i edytory użytkownika OSM GanderPL.
+---
+
+import Overview from '../../../components/Overview.astro';
+import Activity from '../../../components/Activity.astro';
+import Milestones from '../../../components/Milestones.astro';
+import Editors from '../../../components/Editors.astro';
+import Attribution from '../../../components/Attribution.astro';
+import Areas from '../../../components/Areas.astro';
+import Categories from '../../../components/Categories.astro';
+import { stats } from '../../../stats';
+
+<Attribution />
+
+## W liczbach
+
+<Overview />
+
+## W czasie
+
+<Activity />
+
+## Kamienie milowe
+
+<Milestones />
+
+## Edytory
+
+<Editors />
+
+## Kategorie tagów
+
+Czego dotyczyły zestawy zmian ze StreetComplete i SCEE, na podstawie questa lub nakładki zapisanej w każdym z nich.
+Inne edytory tego nie zapisują, więc ich zestawy nie mają kategorii.
+
+<Categories />
+
+## Obszary
+
+Szacunek: zestaw zmian trafia tam, gdzie leży środek jego prostokąta ograniczającego.
+Nazwane są tylko obszary z co najmniej {stats.areas.minChangesets} zestawami zmian.
+
+### Kraje
+
+<Areas level="countries" />
+
+### Województwa
+
+<Areas level="voivodeships" />
+
+## Skąd te liczby
+
+Wszystko powyżej jest policzone z publicznej listy moich zestawów zmian w
+[API OSM](https://wiki.openstreetmap.org/wiki/API_v0.6).
+
+- **Dokładne:** liczba zestawów zmian, liczba zmian oraz sumy utworzonych, zmienionych i usuniętych elementów, tak jak API podaje je dla każdego zestawu.
+- **Kategorie tagów:** typ questa jest dokładny; podział typów na kategorie to mój własny wybór. To nie są liczby tagów ani obiektów danego rodzaju.
+- **Szacowane:** kraje i województwa. Granice pochodzą z [Natural Earth](https://www.naturalearthdata.com/) i są uproszczone, więc edycje blisko granicy mogą trafić na złą stronę. Zestawy zmian rozciągnięte na ponad 50 km nie są przypisywane.
+- **Niedostępne:** podział na węzły, linie i relacje. Lista zestawów zmian go nie zawiera.
+- **Konwencje:** dni i miesiące są liczone w UTC. Bieżący miesiąc jest pomijany. Wtyczki JOSM liczą się jako JOSM. SCEE to ekspercka wersja StreetComplete.
+- **Prywatność:** publikowane są tylko sumy, nic dokładniejszego niż miesiąc i żadnej lokalizacji dokładniejszej niż województwo.
+
+## Gdzie indziej
+
+- [How did you contribute to OpenStreetMap?](https://hdyc.neis-one.org/?GanderPL) (wymaga logowania do OSM)
+- [OSMstats](https://osmstats.neis-one.org/)

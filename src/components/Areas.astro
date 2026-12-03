@@ -1,0 +1,32 @@
+---
+import { formats, stats } from '../stats';
+
+interface Props {
+  level: 'countries' | 'voivodeships';
+}
+
+const { t } = Astro.locals;
+const lang = Astro.locals.starlightRoute.lang as 'en' | 'pl';
+const { number } = formats(lang);
+const regions = new Intl.DisplayNames(lang, { type: 'region' });
+const { level } = Astro.props;
+const { listed, other } = stats.areas[level];
+const rows = listed.map((area) => ({ ...area, label: area.name?.[lang] ?? regions.of(area.code)! }));
+if (other.changesets) rows.push({ code: '', label: t('stats.other'), ...other });
+if (level === 'countries' && stats.areas.unassigned.changesets) {
+  rows.push({ code: '', label: t('stats.unassigned'), ...stats.areas.unassigned });
+}
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>{t(level === 'countries' ? 'stats.country' : 'stats.voivodeship')}</th>
+      <th>{t('stats.changesets')}</th>
+      <th>{t('stats.changes')}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => <tr><td>{row.label}</td><td>{number(row.changesets)}</td><td>{number(row.changes)}</td></tr>)}
+  </tbody>
+</table>

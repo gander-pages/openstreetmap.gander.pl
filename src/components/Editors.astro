@@ -1,0 +1,25 @@
+---
+import { formats, stats } from '../stats';
+
+const { t } = Astro.locals;
+const { number } = formats(Astro.locals.starlightRoute.lang);
+const percent = new Intl.NumberFormat(Astro.locals.starlightRoute.lang, { style: 'percent', maximumSignificantDigits: 2 });
+---
+
+<table>
+  <thead>
+    <tr><th>{t('stats.editor')}</th><th>{t('stats.changesets')}</th><th>{t('stats.share')}</th><th>{t('stats.changes')}</th></tr>
+  </thead>
+  <tbody>
+    {
+      stats.editors.map((e) => (
+        <tr>
+          <td>{e.name}</td>
+          <td>{number(e.changesets)}</td>
+          <td>{percent.format(e.changesets / stats.totals.changesets)}</td>
+          <td>{number(e.changes)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

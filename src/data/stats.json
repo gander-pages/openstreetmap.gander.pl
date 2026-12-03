@@ -1,0 +1,421 @@
+{
+  "through": "2026-11",
+  "totals": {
+    "changesets": 3460,
+    "changes": 18758,
+    "created": 5082,
+    "modified": 12327,
+    "deleted": 1349,
+    "activeDays": 453,
+    "longestStreak": 26
+  },
+  "milestones": [
+    {
+      "n": 1,
+      "month": "2023-09"
+    },
+    {
+      "n": 1000,
+      "month": "2023-12"
+    },
+    {
+      "n": 2000,
+      "month": "2024-07"
+    },
+    {
+      "n": 3000,
+      "month": "2025-10"
+    }
+  ],
+  "months": [
+    {
+      "month": "2023-09",
+      "changesets": 195,
+      "changes": 643
+    },
+    {
+      "month": "2023-10",
+      "changesets": 195,
+      "changes": 627
+    },
+    {
+      "month": "2023-11",
+      "changesets": 442,
+      "changes": 2222
+    },
+    {
+      "month": "2023-12",
+      "changesets": 175,
+      "changes": 1701
+    },
+    {
+      "month": "2024-01",
+      "changesets": 110,
+      "changes": 1148
+    },
+    {
+      "month": "2024-02",
+      "changesets": 54,
+      "changes": 232
+    },
+    {
+      "month": "2024-03",
+      "changesets": 43,
+      "changes": 221
+    },
+    {
+      "month": "2024-04",
+      "changesets": 106,
+      "changes": 461
+    },
+    {
+      "month": "2024-05",
+      "changesets": 192,
+      "changes": 1344
+    },
+    {
+      "month": "2024-06",
+      "changesets": 260,
+      "changes": 1435
+    },
+    {
+      "month": "2024-07",
+      "changesets": 347,
+      "changes": 2275
+    },
+    {
+      "month": "2024-08",
+      "changesets": 105,
+      "changes": 1196
+    },
+    {
+      "month": "2024-09",
+      "changesets": 40,
+      "changes": 411
+    },
+    {
+      "month": "2024-10",
+      "changesets": 86,
+      "changes": 296
+    },
+    {
+      "month": "2024-11",
+      "changesets": 77,
+      "changes": 272
+    },
+    {
+      "month": "2024-12",
+      "changesets": 87,
+      "changes": 375
+    },
+    {
+      "month": "2025-01",
+      "changesets": 37,
+      "changes": 277
+    },
+    {
+      "month": "2025-02",
+      "changesets": 13,
+      "changes": 16
+    },
+    {
+      "month": "2025-03",
+      "changesets": 29,
+      "changes": 87
+    },
+    {
+      "month": "2025-04",
+      "changesets": 40,
+      "changes": 145
+    },
+    {
+      "month": "2025-05",
+      "changesets": 82,
+      "changes": 257
+    },
+    {
+      "month": "2025-06",
+      "changesets": 16,
+      "changes": 34
+    },
+    {
+      "month": "2025-07",
+      "changesets": 13,
+      "changes": 54
+    },
+    {
+      "month": "2025-08",
+      "changesets": 54,
+      "changes": 116
+    },
+    {
+      "month": "2025-09",
+      "changesets": 109,
+      "changes": 605
+    },
+    {
+      "month": "2025-10",
+      "changesets": 174,
+      "changes": 1084
+    },
+    {
+      "month": "2025-11",
+      "changesets": 85,
+      "changes": 394
+    },
+    {
+      "month": "2025-12",
+      "changesets": 45,
+      "changes": 128
+    },
+    {
+      "month": "2026-01",
+      "changesets": 8,
+      "changes": 39
+    },
+    {
+      "month": "2026-02",
+      "changesets": 15,
+      "changes": 17
+    },
+    {
+      "month": "2026-03",
+      "changesets": 9,
+      "changes": 18
+    },
+    {
+      "month": "2026-04",
+      "changesets": 4,
+      "changes": 7
+    },
+    {
+      "month": "2026-05",
+      "changesets": 61,
+      "changes": 177
+    },
+    {
+      "month": "2026-06",
+      "changesets": 17,
+      "changes": 40
+    },
+    {
+      "month": "2026-07",
+      "changesets": 76,
+      "changes": 273
+    },
+    {
+      "month": "2026-08",
+      "changesets": 10,
+      "changes": 24
+    },
+    {
+      "month": "2026-09",
+      "changesets": 8,
+      "changes": 16
+    },
+    {
+      "month": "2026-10",
+      "changesets": 37,
+      "changes": 87
+    },
+    {
+      "month": "2026-11",
+      "changesets": 4,
+      "changes": 4
+    }
+  ],
+  "editors": [
+    {
+      "name": "SCEE",
+      "changesets": 1830,
+      "changes": 8248
+    },
+    {
+      "name": "JOSM",
+      "changesets": 900,
+      "changes": 8204
+    },
+    {
+      "name": "iD",
+      "changesets": 311,
+      "changes": 1184
+    },
+    {
+      "name": "StreetComplete",
+      "changesets": 226,
+      "changes": 538
+    },
+    {
+      "name": "Every Door",
+      "changesets": 101,
+      "changes": 436
+    },
+    {
+      "name": "Organic Maps",
+      "changesets": 58,
+      "changes": 83
+    },
+    {
+      "name": "osm-relatify",
+      "changesets": 12,
+      "changes": 30
+    },
+    {
+      "name": "PLanes",
+      "changesets": 11,
+      "changes": 21
+    },
+    {
+      "name": "OpenStop",
+      "changesets": 3,
+      "changes": 5
+    },
+    {
+      "name": "osm.gander.tools",
+      "changesets": 2,
+      "changes": 2
+    },
+    {
+      "name": "Osmose Editor",
+      "changesets": 2,
+      "changes": 3
+    },
+    {
+      "name": "openaedmap.org",
+      "changesets": 1,
+      "changes": 1
+    },
+    {
+      "name": "OsmAnd+",
+      "changesets": 1,
+      "changes": 1
+    },
+    {
+      "name": "OsmAPP",
+      "changesets": 1,
+      "changes": 1
+    },
+    {
+      "name": "Vespucci",
+      "changesets": 1,
+      "changes": 1
+    }
+  ],
+  "categories": {
+    "listed": [
+      {
+        "id": "amenities",
+        "changesets": 447,
+        "changes": 1559
+      },
+      {
+        "id": "walkingCycling",
+        "changesets": 380,
+        "changes": 2070
+      },
+      {
+        "id": "places",
+        "changesets": 375,
+        "changes": 891
+      },
+      {
+        "id": "roads",
+        "changesets": 309,
+        "changes": 2361
+      },
+      {
+        "id": "parking",
+        "changesets": 265,
+        "changes": 1156
+      },
+      {
+        "id": "freeForm",
+        "changesets": 139,
+        "changes": 355
+      },
+      {
+        "id": "buildingsAddresses",
+        "changesets": 82,
+        "changes": 252
+      },
+      {
+        "id": "publicTransport",
+        "changesets": 59,
+        "changes": 142
+      }
+    ],
+    "without": {
+      "changesets": 1404,
+      "changes": 9972
+    }
+  },
+  "areas": {
+    "minChangesets": 10,
+    "countries": {
+      "listed": [
+        {
+          "code": "PL",
+          "changesets": 3422,
+          "changes": 18392
+        },
+        {
+          "code": "BG",
+          "changesets": 20,
+          "changes": 149
+        }
+      ],
+      "other": {
+        "changesets": 0,
+        "changes": 0
+      }
+    },
+    "voivodeships": {
+      "listed": [
+        {
+          "code": "PL-MZ",
+          "name": {
+            "en": "Masovian",
+            "pl": "mazowieckie"
+          },
+          "changesets": 3235,
+          "changes": 16689
+        },
+        {
+          "code": "PL-PM",
+          "name": {
+            "en": "Pomeranian",
+            "pl": "pomorskie"
+          },
+          "changesets": 80,
+          "changes": 1074
+        },
+        {
+          "code": "PL-WN",
+          "name": {
+            "en": "Warmian-Masurian",
+            "pl": "warmińsko-mazurskie"
+          },
+          "changesets": 69,
+          "changes": 363
+        },
+        {
+          "code": "PL-LU",
+          "name": {
+            "en": "Lublin",
+            "pl": "lubelskie"
+          },
+          "changesets": 11,
+          "changes": 12
+        }
+      ],
+      "other": {
+        "changesets": 27,
+        "changes": 254
+      }
+    },
+    "unassigned": {
+      "changesets": 18,
+      "changes": 217
+    }
+  }
+}
