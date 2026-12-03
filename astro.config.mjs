@@ -25,6 +25,7 @@ export default defineConfig({
       ],
       sidebar: [{ slug: 'stats' }, { slug: 'my-work' }, { slug: 'links' }],
       plugins: [starlightThemeTerminal()],
+      components: { Footer: './src/components/Footer.astro' },
       customCss: ['./src/styles/custom.css'],
     }),
     {

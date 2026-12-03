@@ -2,10 +2,17 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "openstreetmap-gander-pl",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
+  // Keeps dashboard variables across deploys, so the values below can later live only there.
+  "keep_vars": true,
+  "vars": { "MEDAMA_SRC": "https://medama.gander.tools/script.js" },
   // The alias osm.gander.pl is a Cloudflare Redirect Rule, not a route of this Worker (see README).
   "routes": [{ "pattern": "openstreetmap.gander.pl", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker adds the analytics tracker to pages, so it runs before the assets; bundles stay direct.
+    "run_worker_first": ["/*", "!/_astro/*", "!/pagefind/*"],
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   }

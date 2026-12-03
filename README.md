@@ -90,6 +90,30 @@ curl -sI 'https://osm.gander.pl/pl/stats?a=1' | grep -iE '^(HTTP|location)'
 
 Expected: status `301` and `location: https://openstreetmap.gander.pl/pl/stats?a=1`.
 
+## Analytics
+
+[Medama](https://oss.medama.io/), self-hosted. The Worker (`worker/index.js`) appends the tracker to the
+`<head>` of every HTML page, including 404, on the production hostname only (`openstreetmap.gander.pl`):
+the tracker has no domain filter of its own.
+
+| Variable     | Value in `wrangler.jsonc`                 |
+|--------------|-------------------------------------------|
+| `MEDAMA_SRC` | `https://medama.gander.tools/script.js`   |
+
+It is a runtime variable of the Worker, so the build does not see it. Without it no tracker is added.
+`keep_vars` keeps dashboard variables across deploys: the value can be removed from `wrangler.jsonc` and
+stay set in the Cloudflare dashboard.
+
+Tracked (`src/components/Footer.astro`):
+
+- page views, with `section` and `lang` properties;
+- clicks on links (without query strings), social icons, buttons and collapsible groups;
+- theme and language changes.
+
+Form values and search terms are not sent as event properties.
+
+Enable **Click Events** and **Page View Events** in the Medama tracker settings.
+
 ## License
 
 [MIT](LICENSE)
