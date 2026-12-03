@@ -7,7 +7,7 @@ Built with [Astro Starlight](https://starlight.astro.build/) and the
 
 ## Run
 
-Requires Node.js 24 (see `.nvmrc`).
+Requires Node.js 26 (see `.nvmrc`).
 
 ```bash
 npm ci
