@@ -9,3 +9,32 @@
     clip-path: inset(50%);
   }
 }
+
+/* The theme splits the hero in two columns by viewport width, assuming no sidebar. With the menu there is
+   not enough room, so keep the single centered column the theme uses on narrower screens. */
+@media (min-width: 50rem) {
+  [data-has-sidebar] .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 2.5rem 1rem;
+    min-height: 0;
+  }
+
+  [data-has-sidebar] .hero > img {
+    order: 0;
+    width: 14rem;
+  }
+
+  [data-has-sidebar] .hero h1 {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  [data-has-sidebar] .hero .copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  [data-has-sidebar] .hero .actions {
+    justify-content: center;
+  }
+}
