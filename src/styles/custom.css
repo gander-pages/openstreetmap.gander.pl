@@ -38,3 +38,21 @@
     justify-content: center;
   }
 }
+
+/* On phones "OpenStreetMap" in the theme's monospace title is wider than the hero, which pushes the whole
+   column to the right. Drop the hero's extra side padding, fit the title to the screen (13 characters of
+   0.6em, minus the page padding) and let the buttons wrap. */
+@media (max-width: 30rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+  }
+
+  .hero h1 {
+    font-size: min(2.625rem, calc((100vw - 4rem) / 8.2));
+  }
+
+  .hero .actions {
+    flex-wrap: wrap;
+  }
+}
