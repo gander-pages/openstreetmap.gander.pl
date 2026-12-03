@@ -3,10 +3,15 @@ import { copyFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightThemeTerminal from 'starlight-theme-terminal';
+import { externalInlineScripts } from './src/integrations/external-inline-scripts.mjs';
 
 export default defineConfig({
   site: 'https://openstreetmap.gander.pl',
   trailingSlash: 'never',
+  vite: {
+    // Never inline small hoisted scripts into the HTML; they become /_astro/*.js files instead.
+    build: { assetsInlineLimit: 0 },
+  },
   integrations: [
     starlight({
       title: { en: 'Gander on OpenStreetMap', pl: 'Gander w OpenStreetMap' },
@@ -28,6 +33,8 @@ export default defineConfig({
       components: { Footer: './src/components/Footer.astro' },
       customCss: ['./src/styles/custom.css'],
     }),
+    // After starlight(), so it sees the final HTML, and before polish-404, which copies the rewritten page.
+    externalInlineScripts(),
     {
       // Cloudflare serves the nearest 404.html, so the Polish page needs that file name under /pl/.
       name: 'polish-404',
