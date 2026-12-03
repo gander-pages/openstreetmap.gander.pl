@@ -10,9 +10,10 @@
   }
 }
 
-/* The theme splits the hero in two columns by viewport width, assuming no sidebar. With the menu there is
-   not enough room, so keep the single centered column the theme uses on narrower screens. */
-@media (min-width: 50rem) {
+/* The theme lays out the hero by viewport width, assuming no sidebar. Beside the menu there is less room:
+   keep one centered column on medium screens, and on wide ones shrink the duck and drop the side padding
+   so that it still sits next to the title. */
+@media (50rem <= width < 72rem) {
   [data-has-sidebar] .hero {
     grid-template-columns: minmax(0, 1fr);
     padding-block: 2.5rem 1rem;
@@ -37,4 +38,39 @@
   [data-has-sidebar] .hero .actions {
     justify-content: center;
   }
+}
+
+@media (min-width: 72rem) {
+  [data-has-sidebar] .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem;
+    padding-inline: 0;
+  }
+
+  [data-has-sidebar] .hero > img {
+    width: 14rem;
+  }
+}
+
+/* On phones "OpenStreetMap" in the theme's monospace title is wider than the hero, which pushes the whole
+   column to the right. Drop the hero's extra side padding, fit the title to the screen (13 characters of
+   0.6em, minus the page padding) and let the buttons wrap. */
+@media (max-width: 30rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+  }
+
+  .hero h1 {
+    font-size: min(2.625rem, calc((100vw - 4rem) / 8.2));
+  }
+
+  .hero .actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* The menu holds a few short entries, so it needs much less than Starlight's 18.75rem. */
+:root {
+  --sl-sidebar-width: 11rem;
 }
