@@ -1,0 +1,31 @@
+---
+import { formats, stats } from '../stats';
+
+const { t } = Astro.locals;
+const lang = Astro.locals.starlightRoute.lang;
+const { number } = formats(lang);
+const percent = new Intl.NumberFormat(lang, { style: 'percent', maximumSignificantDigits: 2 });
+const { listed, without } = stats.categories;
+const rows = [
+  ...listed.map((row) => ({ ...row, label: t(`category.${row.id}`) })),
+  { ...without, label: t('stats.withoutCategory') },
+];
+---
+
+<table>
+  <thead>
+    <tr><th>{t('stats.category')}</th><th>{t('stats.changesets')}</th><th>{t('stats.share')}</th><th>{t('stats.changes')}</th></tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <td>{row.label}</td>
+          <td>{number(row.changesets)}</td>
+          <td>{percent.format(row.changesets / stats.totals.changesets)}</td>
+          <td>{number(row.changes)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

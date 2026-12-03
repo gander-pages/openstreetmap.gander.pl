@@ -1,0 +1,38 @@
+// @ts-check
+import { copyFileSync } from 'node:fs';
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import starlightThemeTerminal from 'starlight-theme-terminal';
+
+export default defineConfig({
+  site: 'https://openstreetmap.gander.pl',
+  trailingSlash: 'never',
+  integrations: [
+    starlight({
+      title: { en: 'Gander on OpenStreetMap', pl: 'Gander w OpenStreetMap' },
+      description: 'My OpenStreetMap contributions, tools and notes.',
+      logo: { src: './src/assets/gander-duck.png', alt: 'Gander duck' },
+      favicon: '/favicon.ico',
+      defaultLocale: 'root',
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        pl: { label: 'Polski', lang: 'pl' },
+      },
+      social: [
+        { icon: 'external', label: 'OpenStreetMap', href: 'https://www.openstreetmap.org/user/GanderPL' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/gander' },
+        { icon: 'link', label: 'gander.pl', href: 'https://gander.pl' },
+      ],
+      sidebar: [{ slug: 'stats' }],
+      plugins: [starlightThemeTerminal()],
+      customCss: ['./src/styles/custom.css'],
+    }),
+    {
+      // Cloudflare serves the nearest 404.html, so the Polish page needs that file name under /pl/.
+      name: 'polish-404',
+      hooks: {
+        'astro:build:done': ({ dir }) => copyFileSync(new URL('pl/404/index.html', dir), new URL('pl/404.html', dir)),
+      },
+    },
+  ],
+});

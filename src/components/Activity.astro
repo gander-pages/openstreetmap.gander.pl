@@ -1,0 +1,88 @@
+---
+import { formats, stats } from '../stats';
+
+const { t } = Astro.locals;
+const { number, month } = formats(Astro.locals.starlightRoute.lang);
+const peak = stats.months.reduce((a, b) => (b.changesets > a.changesets ? b : a));
+const years = new Map<string, { changesets: number; changes: number }>();
+for (const m of stats.months) {
+  const year = years.get(m.month.slice(0, 4)) ?? { changesets: 0, changes: 0 };
+  years.set(m.month.slice(0, 4), { changesets: year.changesets + m.changesets, changes: year.changes + m.changes });
+}
+const summary = `${t('stats.peak')}: ${month(peak.month)} (${number(peak.changesets)})`;
+---
+
+<figure class="chart not-content">
+  <figcaption>{t('stats.chart')}. {summary}.</figcaption>
+  <div class="bars" role="img" aria-label={`${t('stats.chart')}. ${summary}.`}>
+    {
+      stats.months.map((m) => (
+        <span title={`${month(m.month)}: ${number(m.changesets)}`}>
+          <i style={{ height: `${(100 * m.changesets) / peak.changesets}%` }} />
+        </span>
+      ))
+    }
+  </div>
+  <div class="axis" aria-hidden="true">
+    <span>{month(stats.months[0]!.month)}</span>
+    <span>{month(stats.through)}</span>
+  </div>
+</figure>
+
+<details>
+  <summary>{t('stats.table')}</summary>
+  <table>
+    <thead>
+      <tr><th>{t('stats.year')}</th><th>{t('stats.changesets')}</th><th>{t('stats.changes')}</th></tr>
+    </thead>
+    <tbody>
+      {
+        [...years].map(([year, count]) => (
+          <tr><td>{year}</td><td>{number(count.changesets)}</td><td>{number(count.changes)}</td></tr>
+        ))
+      }
+    </tbody>
+  </table>
+</details>
+
+<style>
+  .chart {
+    margin: 1rem 0;
+  }
+
+  figcaption,
+  .axis {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+
+  .bars {
+    display: flex;
+    gap: 2px;
+    height: 12rem;
+    margin-block: 0.75rem 0.25rem;
+    border-block-end: 1px solid var(--sl-color-gray-5);
+  }
+
+  /* The whole column is the hover target, not only the bar. */
+  .bars span {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+  }
+
+  .bars span:hover {
+    background: var(--sl-color-gray-6);
+  }
+
+  .bars i {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--sl-color-text-accent);
+  }
+
+  .axis {
+    display: flex;
+    justify-content: space-between;
+  }
+</style>

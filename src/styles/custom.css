@@ -1,0 +1,11 @@
+/* On phones the header has no room for the title next to search, theme and language: keep the duck.
+   The text stays readable for screen readers. */
+@media (max-width: 30rem) {
+  .site-title span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
