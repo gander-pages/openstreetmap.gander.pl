@@ -23,7 +23,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/gander' },
         { icon: 'link', label: 'gander.pl', href: 'https://gander.pl' },
       ],
-      sidebar: [{ slug: 'stats' }, { slug: 'links' }],
+      sidebar: [{ slug: 'stats' }, { slug: 'my-work' }, { slug: 'links' }],
       plugins: [starlightThemeTerminal()],
       customCss: ['./src/styles/custom.css'],
     }),
