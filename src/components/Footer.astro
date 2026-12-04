@@ -1,6 +1,6 @@
 ---
-// Starlight's footer plus the Medama analytics hooks. The footer is on every page, including hero pages
-// and 404. The tracker itself is injected by the Worker (worker/index.js).
+// Starlight's footer plus the Medama analytics hooks and the privacy notice bar. The footer is on every
+// page, including hero pages and 404. The tracker itself is injected by the Worker (worker/index.js).
 //
 // The tracker only binds `data-m:click` elements present when it loads, and reads the attribute of the
 // exact element clicked (so a click on an icon inside a link is lost). Hence one hidden element that it
@@ -16,6 +16,67 @@ const section = slug === '' ? 'home' : slug.includes('/') ? slug.split('/')[0] :
 <Default />
 <span hidden data-m:load={`section=${section};lang=${lang}`}></span>
 <span id="click-beacon" hidden data-m:click=""></span>
+
+<aside class="privacy-notice" aria-label={Astro.locals.t('privacyNotice.label')}>
+	<p>{Astro.locals.t('privacyNotice.text')}</p>
+</aside>
+
+<style>
+	:global(:root) {
+		--privacy-notice-height: 1.625rem;
+	}
+
+	/* The text takes two lines on the narrowest phones. */
+	@media (width < 22.5rem) {
+		:global(:root) {
+			--privacy-notice-height: 2.625rem;
+		}
+	}
+
+	/* Keep the footer scrollable above the fixed bar. */
+	:global(body) {
+		padding-bottom: var(--privacy-notice-height);
+	}
+
+	.privacy-notice {
+		position: fixed;
+		inset-inline: 0;
+		bottom: 0;
+		z-index: var(--sl-z-index-navbar);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: var(--privacy-notice-height);
+		margin: 0;
+		padding: 0.25rem 0.75rem;
+		background-color: #ede9fe;
+		border-top: 2px solid #7c3aed;
+		color: #2e1065;
+		font-size: 0.75rem;
+		line-height: 1.3;
+		text-align: center;
+	}
+
+	/* Follows the theme switch, not only the OS setting. */
+	:global([data-theme='dark']) .privacy-notice {
+		background-color: #2e1065;
+		color: #fff;
+	}
+
+	@media (min-width: 50rem) {
+		/* Start where the desktop sidebar ends. */
+		:global([data-has-sidebar]) .privacy-notice {
+			inset-inline-start: var(--sl-sidebar-width);
+		}
+	}
+
+	.privacy-notice p {
+		margin: 0;
+		color: inherit;
+		font-size: inherit;
+		line-height: inherit;
+	}
+</style>
 
 <script>
 	const beacon = document.getElementById('click-beacon')!;

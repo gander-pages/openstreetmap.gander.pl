@@ -1,4 +1,6 @@
 {
+  "privacyNotice.label": "Informacja o prywatności",
+  "privacyNotice.text": "Ta strona nie profiluje odwiedzających i szanuje RODO.",
   "stats.changesets": "Zestawy zmian",
   "stats.changes": "Zmiany",
   "stats.created": "Utworzone elementy",
