@@ -14,7 +14,7 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: { en: 'Gander on OpenStreetMap', pl: 'Gander w OpenStreetMap' },
+      title: 'OpenStreetMap',
       description: 'My OpenStreetMap contributions, tools and notes.',
       logo: { src: './src/assets/gander-duck.png', alt: 'Gander duck' },
       favicon: '/favicon.ico',
