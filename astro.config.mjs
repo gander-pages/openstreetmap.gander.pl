@@ -28,7 +28,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/gander' },
         { icon: 'link', label: 'gander.pl', href: 'https://gander.pl' },
       ],
-      sidebar: [{ slug: 'stats' }, { slug: 'my-work' }, { slug: 'links' }],
+      sidebar: [{ slug: 'stats' }, { slug: 'mapillary' }, { slug: 'my-work' }, { slug: 'links' }],
       plugins: [starlightThemeTerminal()],
       components: {
         Footer: './src/components/Footer.astro',

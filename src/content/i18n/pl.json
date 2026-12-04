@@ -31,5 +31,17 @@
   "category.buildingsAddresses": "Budynki, wejścia i adresy",
   "category.amenities": "Mała architektura i inne obiekty",
   "category.freeForm": "Edycje dowolne (SCEE)",
-  "category.other": "Inne"
+  "category.other": "Inne",
+  "mapillary.km": "Kilometry",
+  "mapillary.images": "Zdjęcia",
+  "mapillary.sequences": "Sekwencje",
+  "mapillary.captureDays": "Dni nagrywania",
+  "mapillary.firstYear": "Nagrywam od",
+  "mapillary.sourceApi": "Policzone z API Mapillary, stan na",
+  "mapillary.sourceProfile": "Z Mapillary, stan na",
+  "mapillary.byYear": "W latach",
+  "mapillary.areas": "Obszary",
+  "mapillary.areasNote": "Każde zdjęcie i odległość do następnego liczą się tam, gdzie zdjęcie zrobiono. Nazwane są tylko obszary z co najmniej {km} km.",
+  "mapillary.countries": "Kraje",
+  "mapillary.voivodeships": "Województwa"
 }

@@ -22,6 +22,7 @@ npm run dev
 | `npm run check`   | Type-check                                       |
 | `npm test`        | Test the data aggregation                        |
 | `npm run data`    | Refresh `src/data/stats.json` from the OSM API   |
+| `npm run mapillary` | Refresh `src/data/mapillary.json` from the Mapillary API |
 
 Restart `npm run preview` after a rebuild.
 
@@ -57,6 +58,31 @@ This repository is public. Changesets show where the mapper has been, so:
 - never commit `.cache/`.
 
 `npm test` checks that the output contains none of these.
+
+## Refresh Mapillary data
+
+```bash
+printf 'MAPILLARY_TOKEN=MLY|...\nMAPILLARY_USERNAME=...\n' > .env   # once; .env is git-ignored
+npm run mapillary
+```
+
+The [Mapillary API](https://www.mapillary.com/developer/api-documentation) needs a client token: register an app
+at [mapillary.com/dashboard/developers](https://www.mapillary.com/dashboard/developers) (read scope is enough) and
+copy the app's **Access Token** (the client token, starts with `MLY|`). The App ID, Client secret and URLs are not
+needed. Never commit the token. The Mapillary username is kept out of the repository and the site on purpose, so
+it comes only from `MAPILLARY_USERNAME`.
+
+The script pages through all public images of the user in `MAPILLARY_USERNAME` (2000 per request, one request per second) and writes
+aggregates to `src/data/mapillary.json`, which is committed. The API has no statistics endpoint, so distance is
+the sum of the steps between consecutive images of each sequence; steps longer than 1 km (`MAX_STEP_KM` in
+`scripts/mapillary.ts`) count as GPS jumps. Areas use the same Natural Earth boundaries as the OSM data and need
+at least 1 km to be named (`MIN_AREA_KM`).
+
+Until the first run, `mapillary.json` holds the totals copied by hand from the Mapillary profile (`"source": "profile"`),
+and the page shows only those.
+
+The same privacy rules apply: no coordinates, image or sequence IDs, and nothing finer than a year or a voivodeship.
+Imagery © Mapillary contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (see the [Mapillary terms](https://www.mapillary.com/terms)).
 
 ## Deploy
 

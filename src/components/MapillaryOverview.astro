@@ -1,0 +1,18 @@
+---
+import Tiles from './Tiles.astro';
+import { mapillary } from '../mapillary';
+import { formats } from '../stats';
+
+const { t } = Astro.locals;
+const { number } = formats(Astro.locals.starlightRoute.lang);
+const { images, km, sequences, captureDays, firstYear } = mapillary.totals;
+const tiles = [
+  { label: t('mapillary.km'), value: number(Math.round(km)) },
+  { label: t('mapillary.images'), value: number(images) },
+];
+if (sequences !== undefined) tiles.push({ label: t('mapillary.sequences'), value: number(sequences) });
+if (captureDays !== undefined) tiles.push({ label: t('mapillary.captureDays'), value: number(captureDays) });
+if (firstYear !== undefined) tiles.push({ label: t('mapillary.firstYear'), value: String(firstYear) });
+---
+
+<Tiles tiles={tiles} />
