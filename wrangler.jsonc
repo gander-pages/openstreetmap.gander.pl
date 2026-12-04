@@ -5,7 +5,8 @@
   "main": "worker/index.js",
   // Keeps dashboard variables across deploys, so the values below can later live only there.
   "keep_vars": true,
-  "vars": { "MEDAMA_SRC": "https://medama.gander.tools/script.js" },
+  // MAPILLARY_TOKEN and MAPILLARY_USERNAME are declared empty only so the variables exist in the dashboard; fill them there.
+  "vars": { "MEDAMA_SRC": "https://medama.gander.tools/script.js", "MAPILLARY_TOKEN": "", "MAPILLARY_USERNAME": "" },
   // The alias osm.gander.pl is a Cloudflare Redirect Rule, not a route of this Worker (see README).
   "routes": [{ "pattern": "openstreetmap.gander.pl", "custom_domain": true }],
   "assets": {
@@ -17,5 +18,5 @@
     "not_found_handling": "404-page"
   },
   // Branch builds run `wrangler preview`, which requires this block. The empty value keeps previews untracked.
-  "previews": { "vars": { "MEDAMA_SRC": "" } }
+  "previews": { "vars": { "MEDAMA_SRC": "", "MAPILLARY_TOKEN": "", "MAPILLARY_USERNAME": "" } }
 }
