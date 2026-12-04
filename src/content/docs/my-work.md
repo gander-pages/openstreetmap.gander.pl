@@ -18,10 +18,14 @@ It has known gaps, for example in detecting deprecated tags and in search. The
 and what does not.
 :::
 
+:::note[What is next]
+Work is under way on a proof of concept of a new approach to this server. No date yet.
+:::
+
 Add it to Claude Code:
 
 ```bash
-claude mcp add --transport stdio osm-tagging-schema -- npx -y @gander-tools/osm-tagging-schema-mcp
+claude mcp add --transport stdio osm-tagging-schema -- npx -y @gander-mcp/osm-tagging-schema-mcp
 ```
 
 - Source: [gander-mcp/osm-tagging-schema-mcp](https://github.com/gander-mcp/osm-tagging-schema-mcp)
