@@ -30,7 +30,11 @@ export default defineConfig({
       ],
       sidebar: [{ slug: 'stats' }, { slug: 'my-work' }, { slug: 'links' }],
       plugins: [starlightThemeTerminal()],
-      components: { Footer: './src/components/Footer.astro' },
+      components: {
+        Footer: './src/components/Footer.astro',
+        LanguageSelect: './src/components/LanguageSelect.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
       customCss: ['./src/styles/custom.css'],
     }),
     // After starlight(), so it sees the final HTML, and before polish-404, which copies the rewritten page.

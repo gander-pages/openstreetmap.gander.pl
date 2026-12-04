@@ -114,16 +114,15 @@ const section = slug === '' ? 'home' : slug.includes('/') ? slug.split('/')[0] :
 		const element = event.target.closest<HTMLElement>('a[href], button, summary');
 		if (!element) return;
 
+		// A middle click does nothing on buttons.
+		if (event.type === 'auxclick' && !(element instanceof HTMLAnchorElement)) return;
+
+		// Theme and language switches.
 		if (element.dataset.track) send(element.dataset.track);
 		// Header and menu icons.
 		else if (element.matches('a[rel~="me"]')) track('social', element.textContent ?? '');
 		else if (element instanceof HTMLAnchorElement) track('link', address(element));
-		// A middle click does nothing on buttons.
-		else if (event.type === 'auxclick') return;
-		else if (element.closest('theme-toggle')) {
-			// The theme has not switched yet.
-			track('theme', document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
-		} else if (element.tagName === 'SUMMARY') {
+		else if (element.tagName === 'SUMMARY') {
 			// The group has not toggled yet.
 			const state = element.closest('details')?.open ? 'close' : 'open';
 			// The mobile table of contents also shows the current heading, so it gets a fixed name.
@@ -135,14 +134,4 @@ const section = slug === '' ? 'home' : slug.includes('/') ? slug.split('/')[0] :
 	// Capture phase, so that components stopping propagation are still counted.
 	document.addEventListener('click', onClick, true);
 	document.addEventListener('auxclick', onClick, true);
-	document.addEventListener(
-		'change',
-		({ target }) => {
-			// The option values are paths, such as /pl/stats.
-			if (target instanceof HTMLSelectElement && target.closest('starlight-lang-select')) {
-				track('language', /^\/pl(\/|$)/.test(target.value) ? 'pl' : 'en');
-			}
-		},
-		true,
-	);
 </script>
