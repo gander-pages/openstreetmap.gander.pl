@@ -1,0 +1,30 @@
+---
+title: Mapillary
+description: Ile zdjęć ulic nagrałem i opublikowałem w Mapillary.
+tableOfContents: false
+---
+
+import MapillarySource from '../../../components/MapillarySource.astro';
+import MapillaryOverview from '../../../components/MapillaryOverview.astro';
+import MapillaryDetails from '../../../components/MapillaryDetails.astro';
+
+Nagrywam też zdjęcia ulic i publikuję je w [Mapillary](https://www.mapillary.com/).
+Każdy, kto edytuje OpenStreetMap, może z nich korzystać, żeby nanieść to, co jest w terenie: nazwy sklepów, znaki, numery domów, nawierzchnie.
+
+<MapillarySource />
+
+<MapillaryOverview />
+
+<MapillaryDetails />
+
+## Skąd te liczby
+
+- **Tylko opublikowane:** Mapillary pokazuje zdjęcia dopiero po ich przetworzeniu, więc najnowszych może jeszcze brakować.
+- **Odległość:** suma odległości między kolejnymi zdjęciami każdej sekwencji, w kolejności nagrania. Kroki dłuższe niż 1 km są pomijane jako skoki GPS. Profil Mapillary liczy po swojemu, więc jego wynik może się trochę różnić.
+- **Obszary:** szacowane na podstawie tych samych uproszczonych granic [Natural Earth](https://www.naturalearthdata.com/), co na stronie [Statystyki](/pl/stats).
+- **Konwencje:** lata i dni są liczone w UTC.
+- **Prywatność:** publikuję tu tylko sumy na rok i na obszar.
+
+## Gdzie indziej
+
+- [Mapillary na wiki OSM](https://wiki.openstreetmap.org/wiki/Pl:Mapillary)

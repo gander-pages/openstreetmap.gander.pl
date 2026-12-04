@@ -11,7 +11,8 @@
     "preview": "wrangler dev",
     "check": "astro check",
     "test": "node --test scripts/*.test.ts",
-    "data": "node scripts/fetch-stats.ts"
+    "data": "node scripts/fetch-stats.ts",
+    "mapillary": "node --env-file-if-exists=.env scripts/fetch-mapillary.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

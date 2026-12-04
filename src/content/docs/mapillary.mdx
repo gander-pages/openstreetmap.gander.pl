@@ -1,0 +1,30 @@
+---
+title: Mapillary
+description: How much street-level imagery I have captured and published on Mapillary.
+tableOfContents: false
+---
+
+import MapillarySource from '../../components/MapillarySource.astro';
+import MapillaryOverview from '../../components/MapillaryOverview.astro';
+import MapillaryDetails from '../../components/MapillaryDetails.astro';
+
+I also capture street-level imagery and publish it on [Mapillary](https://www.mapillary.com/).
+Anyone editing OpenStreetMap can use these photos to map what is on the ground: shop names, signs, house numbers, surfaces.
+
+<MapillarySource />
+
+<MapillaryOverview />
+
+<MapillaryDetails />
+
+## How these numbers are made
+
+- **Published only:** Mapillary shows images after it has processed them, so the latest uploads may still be missing.
+- **Distance:** the sum of the distances between consecutive images of each sequence, in capture order. Steps longer than 1 km are left out as GPS jumps. The Mapillary profile counts in its own way, so its number may differ slightly.
+- **Areas:** estimated with the same simplified [Natural Earth](https://www.naturalearthdata.com/) boundaries as on the [Statistics](/stats) page.
+- **Conventions:** years and days are in UTC.
+- **Privacy:** only totals per year and per area are published here.
+
+## Elsewhere
+
+- [Mapillary in the OSM wiki](https://wiki.openstreetmap.org/wiki/Mapillary)

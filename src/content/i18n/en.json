@@ -31,5 +31,17 @@
   "category.buildingsAddresses": "Buildings, entrances and addresses",
   "category.amenities": "Street furniture and other objects",
   "category.freeForm": "Free-form edits (SCEE)",
-  "category.other": "Other"
+  "category.other": "Other",
+  "mapillary.km": "Kilometres",
+  "mapillary.images": "Images",
+  "mapillary.sequences": "Sequences",
+  "mapillary.captureDays": "Capture days",
+  "mapillary.firstYear": "Capturing since",
+  "mapillary.sourceApi": "Computed from the Mapillary API, as of",
+  "mapillary.sourceProfile": "From Mapillary, as of",
+  "mapillary.byYear": "By year",
+  "mapillary.areas": "Areas",
+  "mapillary.areasNote": "Each image, and the distance to the next one, counts where the image was taken. Only areas with at least {km} km are named.",
+  "mapillary.countries": "Countries",
+  "mapillary.voivodeships": "Voivodeships of Poland"
 }

@@ -2,17 +2,14 @@
 // OSM API usage policy: identifying User-Agent, at most 2 download threads. This uses one, with a pause.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { aggregate, type Changeset } from './aggregate.ts';
-import { locator, type Boundaries } from './areas.ts';
+import { locator } from './areas.ts';
+import { boundaries } from './boundaries.ts';
 import { category } from './categories.ts';
 
 const USER = 'GanderPL';
 const API = 'https://api.openstreetmap.org/api/0.6';
 const HEADERS = { 'User-Agent': 'openstreetmap.gander.pl-stats/0.1 (+https://github.com/gander-pages/openstreetmap.gander.pl)' };
 const CACHE = new URL('../.cache/changesets.json', import.meta.url);
-// Natural Earth, public domain: https://www.naturalearthdata.com/about/terms-of-use/
-const BOUNDARIES_URL =
-  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson';
-const BOUNDARIES = new URL('../.cache/admin1.geojson', import.meta.url);
 const OUTPUT = new URL('../src/data/stats.json', import.meta.url);
 // A changeset can stay open for 24 hours, so recent ones are fetched again.
 const OVERLAP = 7 * 86_400_000;
@@ -26,20 +23,6 @@ async function page(to?: string): Promise<Changeset[]> {
   const response = await fetch(`${API}/changesets.json?${query}`, { headers: HEADERS });
   if (!response.ok) throw new Error(`OSM API answered ${response.status} ${response.statusText}`);
   return ((await response.json()) as { changesets: Changeset[] }).changesets;
-}
-
-/** Downloaded once; delete .cache/ to fetch it again. */
-async function boundaries(): Promise<Boundaries> {
-  const text = await readFile(BOUNDARIES, 'utf8').catch(async (error) => {
-    if (error.code !== 'ENOENT') throw error;
-    const response = await fetch(BOUNDARIES_URL, { headers: HEADERS });
-    if (!response.ok) throw new Error(`Boundaries download failed: ${response.status}`);
-    const body = await response.text();
-    await mkdir(new URL('.', BOUNDARIES), { recursive: true });
-    await writeFile(BOUNDARIES, body);
-    return body;
-  });
-  return JSON.parse(text) as Boundaries;
 }
 
 const cached: Changeset[] = await readFile(CACHE, 'utf8').then(JSON.parse, (error) => {
@@ -75,6 +58,6 @@ await writeFile(CACHE, JSON.stringify(all));
 await mkdir(new URL('.', OUTPUT), { recursive: true });
 const unknown = new Set(all.flatMap((c) => c.tags?.['StreetComplete:quest_type'] ?? []).filter((q) => category(q) === 'other'));
 if (unknown.size) console.warn(`Quest types missing from scripts/categories.ts: ${[...unknown].join(', ')}`);
-const stats = aggregate(all, new Date(), locator(await boundaries()));
+const stats = aggregate(all, new Date(), locator(await boundaries(HEADERS)));
 await writeFile(OUTPUT, `${JSON.stringify(stats, null, 2)}\n`);
 console.log(`Wrote ${stats.totals.changesets} changesets through ${stats.through} to src/data/stats.json`);

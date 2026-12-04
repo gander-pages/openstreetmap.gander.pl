@@ -1,0 +1,18 @@
+---
+import { mapillary } from '../mapillary';
+import { formats } from '../stats';
+
+const { t } = Astro.locals;
+const { day } = formats(Astro.locals.starlightRoute.lang);
+---
+
+<p class="attribution">
+  {t(mapillary.source === 'api' ? 'mapillary.sourceApi' : 'mapillary.sourceProfile')} {day(mapillary.asOf)}.
+</p>
+
+<style>
+  .attribution {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+</style>
