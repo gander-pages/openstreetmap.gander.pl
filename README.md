@@ -114,6 +114,10 @@ Form values and search terms are not sent as event properties.
 
 Enable **Click Events** and **Page View Events** in the Medama tracker settings.
 
+Every page shows a privacy notice bar (`src/components/Footer.astro`). Its text is in
+`src/content/i18n/{en,pl}.json` (`privacyNotice.*`). Check that the claim still holds when adding a tracker,
+cookie or embed.
+
 ## License
 
 [MIT](LICENSE)
