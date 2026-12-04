@@ -17,10 +17,14 @@ Ma znane braki, na przykład w wykrywaniu przestarzałych tagów i w wyszukiwani
 [README](https://github.com/gander-mcp/osm-tagging-schema-mcp#what-works-and-what-doesnt) (po angielsku).
 :::
 
+:::note[Co dalej]
+Trwają prace nad proof of concept nowej koncepcji tego serwera. Daty jeszcze nie ma.
+:::
+
 Dodanie do Claude Code:
 
 ```bash
-claude mcp add --transport stdio osm-tagging-schema -- npx -y @gander-tools/osm-tagging-schema-mcp
+claude mcp add --transport stdio osm-tagging-schema -- npx -y @gander-mcp/osm-tagging-schema-mcp
 ```
 
 - Kod: [gander-mcp/osm-tagging-schema-mcp](https://github.com/gander-mcp/osm-tagging-schema-mcp)
