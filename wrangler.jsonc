@@ -7,7 +7,7 @@
   "keep_vars": true,
   "vars": { "MEDAMA_SRC": "https://medama.gander.tools/script.js" },
   // The alias osm.gander.pl is a Cloudflare Redirect Rule, not a route of this Worker (see README).
-  "routes": [{ "pattern": "openstreetmap.gander.pl", "custom_domain": true }],
+  "routes": [{ "pattern": "openstreetmap.gander.pl", "custom_domain": true, "previews_enabled": true }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
