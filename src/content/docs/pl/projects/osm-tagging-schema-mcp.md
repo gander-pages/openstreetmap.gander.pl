@@ -1,9 +1,7 @@
 ---
-title: Moje projekty
-description: Projekty i narzędzia, które zrobiłem wokół danych OpenStreetMap.
+title: OSM Tagging Schema MCP
+description: Serwer MCP z narzędziami do schematu tagowania OpenStreetMap dla asystentów AI.
 ---
-
-## OSM Tagging Schema MCP Server
 
 Serwer [Model Context Protocol](https://modelcontextprotocol.io), dzięki któremu asystenci AI mogą pracować ze
 schematem tagowania OpenStreetMap: sprawdzać tagi, wyszukiwać wartości i presety oraz proponować poprawki.

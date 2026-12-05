@@ -25,7 +25,16 @@ export default defineConfig({
         root: { label: 'English', lang: 'en' },
         pl: { label: 'Polski', lang: 'pl' },
       },
-      sidebar: [{ slug: 'mapillary' }, { slug: 'organic-maps' }, { slug: 'my-work' }, { slug: 'links' }],
+      sidebar: [{ slug: 'mapillary' }, { slug: 'organic-maps' }, {
+          label: 'Projects',
+          translations: { pl: 'Projekty' },
+          items: [
+            { slug: 'projects/osm-tagging-schema-mcp' },
+            { slug: 'projects/osm-overpass-mcp' },
+            { slug: 'projects/osm-helper' },
+          ],
+        },
+        { slug: 'links' }],
       plugins: [starlightThemeTerminal()],
       components: {
         SocialIcons: './src/components/SocialIcons.astro',
