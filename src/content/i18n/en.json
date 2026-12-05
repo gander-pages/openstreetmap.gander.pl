@@ -1,4 +1,5 @@
 {
+  "social.osmProfile": "My OSM profile",
   "privacyNotice.label": "Privacy notice",
   "privacyNotice.text": "This site does not profile its visitors and respects GDPR.",
   "stats.changesets": "Changesets",
