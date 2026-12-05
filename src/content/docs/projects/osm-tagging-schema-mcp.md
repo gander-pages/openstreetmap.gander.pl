@@ -1,9 +1,7 @@
 ---
-title: My work
-description: Projects and tools I have made around OpenStreetMap data.
+title: OSM Tagging Schema MCP
+description: An MCP server that gives AI assistants tools for the OpenStreetMap tagging schema.
 ---
-
-## OSM Tagging Schema MCP Server
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI assistants work with the
 OpenStreetMap tagging schema: validate tags, look up values and presets, and suggest improvements.
