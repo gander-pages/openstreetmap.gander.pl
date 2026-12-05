@@ -25,14 +25,10 @@ export default defineConfig({
         root: { label: 'English', lang: 'en' },
         pl: { label: 'Polski', lang: 'pl' },
       },
-      social: [
-        { icon: 'external', label: 'OpenStreetMap', href: 'https://www.openstreetmap.org/user/GanderPL' },
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/gander' },
-        { icon: 'link', label: 'gander.pl', href: 'https://gander.pl' },
-      ],
       sidebar: [{ slug: 'mapillary' }, { slug: 'organic-maps' }, { slug: 'my-work' }, { slug: 'links' }],
       plugins: [starlightThemeTerminal()],
       components: {
+        SocialIcons: './src/components/SocialIcons.astro',
         Footer: './src/components/Footer.astro',
         LanguageSelect: './src/components/LanguageSelect.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
