@@ -7,9 +7,6 @@ hero:
   image:
     file: ../../../assets/gander-duck.png
   actions:
-    - text: Zobacz statystyki
-      link: /pl/stats
-      icon: right-arrow
     - text: Mój profil OSM
       link: https://www.openstreetmap.org/user/GanderPL
       variant: minimal
@@ -17,7 +14,15 @@ hero:
 ---
 
 import Overview from '../../../components/Overview.astro';
+import Activity from '../../../components/Activity.astro';
 import Attribution from '../../../components/Attribution.astro';
 
-<Overview short />
 <Attribution />
+
+## W liczbach
+
+<Overview />
+
+## W czasie
+
+<Activity />

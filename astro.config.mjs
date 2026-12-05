@@ -8,6 +8,8 @@ import { externalInlineScripts } from './src/integrations/external-inline-script
 export default defineConfig({
   site: 'https://openstreetmap.gander.pl',
   trailingSlash: 'never',
+  // The statistics page was folded into the home page.
+  redirects: { '/stats': '/', '/pl/stats': '/pl' },
   vite: {
     // Never inline small hoisted scripts into the HTML; they become /_astro/*.js files instead.
     build: { assetsInlineLimit: 0 },
@@ -28,7 +30,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/gander' },
         { icon: 'link', label: 'gander.pl', href: 'https://gander.pl' },
       ],
-      sidebar: [{ slug: 'stats' }, { slug: 'mapillary' }, { slug: 'organic-maps' }, { slug: 'my-work' }, { slug: 'links' }],
+      sidebar: [{ slug: 'mapillary' }, { slug: 'organic-maps' }, { slug: 'my-work' }, { slug: 'links' }],
       plugins: [starlightThemeTerminal()],
       components: {
         Footer: './src/components/Footer.astro',

@@ -111,10 +111,10 @@ In the dashboard, select the `gander.pl` zone.
 Check it:
 
 ```bash
-curl -sI 'https://osm.gander.pl/pl/stats?a=1' | grep -iE '^(HTTP|location)'
+curl -sI 'https://osm.gander.pl/pl/mapillary?a=1' | grep -iE '^(HTTP|location)'
 ```
 
-Expected: status `301` and `location: https://openstreetmap.gander.pl/pl/stats?a=1`.
+Expected: status `301` and `location: https://openstreetmap.gander.pl/pl/mapillary?a=1`.
 
 ## Analytics
 

@@ -2,16 +2,9 @@
 import Tiles from './Tiles.astro';
 import { formats, stats } from '../stats';
 
-interface Props {
-  /** Only the headline numbers, for the home page. */
-  short?: boolean;
-}
-
 const { t } = Astro.locals;
 const { number } = formats(Astro.locals.starlightRoute.lang);
-const keys = Astro.props.short
-  ? (['changesets', 'changes', 'activeDays'] as const)
-  : (['changesets', 'changes', 'created', 'modified', 'deleted', 'activeDays', 'longestStreak'] as const);
+const keys = ['changesets', 'changes', 'created', 'modified', 'deleted', 'activeDays', 'longestStreak'] as const;
 ---
 
 <Tiles tiles={keys.map((key) => ({ label: t(`stats.${key}`), value: number(stats.totals[key]) }))} />
