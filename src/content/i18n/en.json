@@ -13,7 +13,6 @@
   "stats.chart": "Changesets per month",
   "stats.peak": "Busiest month",
   "stats.table": "Same data as a table, by year",
-  "stats.through": "Data from the OSM API, through the end of",
   "stats.country": "Country",
   "stats.voivodeship": "Voivodeship",
   "stats.other": "Other areas",
