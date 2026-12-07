@@ -35,12 +35,22 @@ export default defineConfig({
           ],
         },
         { slug: 'links' }],
-      plugins: [starlightThemeTerminal()],
+      plugins: [
+        starlightThemeTerminal(),
+        // Our theme switch replaces the terminal theme's one. Set after the theme, because it warns about an
+        // override that is already in `components`.
+        {
+          name: 'own-theme-select',
+          hooks: {
+            'config:setup': ({ config, updateConfig }) =>
+              updateConfig({ components: { ...config.components, ThemeSelect: './src/components/ThemeSelect.astro' } }),
+          },
+        },
+      ],
       components: {
         SocialIcons: './src/components/SocialIcons.astro',
         Footer: './src/components/Footer.astro',
         LanguageSelect: './src/components/LanguageSelect.astro',
-        ThemeSelect: './src/components/ThemeSelect.astro',
       },
       customCss: ['./src/styles/custom.css'],
     }),
