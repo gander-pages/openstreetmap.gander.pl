@@ -8,7 +8,6 @@
   "stats.modified": "Elements modified",
   "stats.deleted": "Elements deleted",
   "stats.activeDays": "Active mapping days",
-  "stats.longestStreak": "Longest streak (days)",
   "stats.month": "Month",
   "stats.year": "Year",
   "stats.chart": "Changesets per month",

@@ -4,7 +4,7 @@ import { formats, stats } from '../stats';
 
 const { t } = Astro.locals;
 const { number } = formats(Astro.locals.starlightRoute.lang);
-const keys = ['changesets', 'changes', 'created', 'modified', 'deleted', 'activeDays', 'longestStreak'] as const;
+const keys = ['changesets', 'changes', 'created', 'modified', 'deleted', 'activeDays'] as const;
 ---
 
-<Tiles tiles={keys.map((key) => ({ label: t(`stats.${key}`), value: number(stats.totals[key]) }))} />
+<Tiles pairs tiles={keys.map((key) => ({ label: t(`stats.${key}`), value: number(stats.totals[key]) }))} />
