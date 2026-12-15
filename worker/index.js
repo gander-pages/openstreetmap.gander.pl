@@ -1,4 +1,7 @@
 // The Medama tracker has no domain filter, so only production hostnames get it.
+const RECORDER_TAG =
+  '<script defer src="https://mws03-53341.wykr.es/recorder.js" data-website-id="ecd5742e-b5d7-4add-b4ba-b5d41e840e8e"></script>';
+
 const OWN_HOSTS = new Set(['openstreetmap.gander.pl']);
 
 export default {
@@ -15,6 +18,13 @@ export default {
     if (env.MEDAMA_SRC && OWN_HOSTS.has(hostname)) {
       rewriter.on('head', {
         element: (head) => head.append(`<script defer src="${env.MEDAMA_SRC}"></script>`, { html: true }),
+      });
+    }
+
+    // The session recorder is added on the production hostname only, like the tracker above.
+    if (OWN_HOSTS.has(hostname)) {
+      rewriter.on('head', {
+        element: (head) => head.append(RECORDER_TAG, { html: true }),
       });
     }
 

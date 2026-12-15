@@ -130,6 +130,8 @@ It is a runtime variable of the Worker, so the build does not see it. Without it
 `keep_vars` keeps dashboard variables across deploys: the value can be removed from `wrangler.jsonc` and
 stay set in the Cloudflare dashboard.
 
+The session recorder (`https://mws03-53341.wykr.es/recorder.js`, `RECORDER_TAG` in `worker/index.js`) is appended the same way, on the production hostname only. It needs no variable.
+
 Tracked (`src/components/Footer.astro`):
 
 - page views, with `section` and `lang` properties;
