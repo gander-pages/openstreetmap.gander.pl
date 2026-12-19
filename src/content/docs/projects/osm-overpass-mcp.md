@@ -35,10 +35,13 @@ claude mcp add overpass -- npx -y @gander-mcp/osm-overpass-mcp
 
 It works over stdio or Streamable HTTP, and `OVERPASS_ENDPOINT` points it at another Overpass API instance.
 
-## Example prompts
+## How to ask
 
-In Claude Code, type `/mcp__overpass__find-pharmacies`, `/mcp__overpass__map-buildings` or
-`/mcp__overpass__count-restaurants`. Each one runs a ready query for central Warsaw.
+Ask in plain language. You do not need to know Overpass QL: the model writes the query and calls `overpass_query`.
+Name what you are looking for, where, and which details you want back. For example:
+
++ "Find pharmacies in Gdańsk"
++ "List the pharmacies in central Warsaw with their names and addresses."
 
 ## Documentation and source code
 
