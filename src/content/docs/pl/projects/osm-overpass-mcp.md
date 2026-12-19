@@ -11,17 +11,37 @@ Serwer [Model Context Protocol](https://modelcontextprotocol.io), który pośred
 Udostępnia jedno narzędzie, `overpass_query`: agent wysyła zapytanie Overpass QL i dostaje surową odpowiedź
 albo `FeatureCollection` w formacie GeoJSON.
 
-Gdy Overpass ogranicza liczbę zapytań, serwer czeka i ponawia próbę, zanim zwróci błąd.
+Gdy Overpass jest przeciążony (HTTP 429, 502 lub 504), serwer czeka i ponawia próbę, zanim zwróci błąd.
+Wyniki dłuższe niż 200 000 znaków są odrzucane.
 Nie ma interfejsu użytkownika, więc potrzebny jest klient MCP, np. Claude Code.
 
-## Instalacja
+## Publiczny serwer
 
-Dodaj serwer do Claude Code:
+Nie trzeba niczego instalować. Dodaj publiczny serwer do Claude Code:
 
 ```bash
-claude mcp add --transport stdio osm-overpass -- npx -y @gander-mcp/osm-overpass-mcp
+claude mcp add --transport http overpass https://osm-overpass-mcp.gander.tools/mcp
 ```
 
-## Kod źródłowy
+Inne klienty MCP używają adresu `https://osm-overpass-mcp.gander.tools/mcp`. Serwer nie ma uwierzytelniania i nie gwarantuje
+dostępności. Zapytania przez niego przechodzą, więc nie umieszczaj w nich prywatnych danych.
 
+## Instalacja lokalna
+
+Aby uruchomić serwer na własnym komputerze (Node.js 26 lub nowszy albo Bun z `bunx --bun` zamiast `npx -y`):
+
+```bash
+claude mcp add overpass -- npx -y @gander-mcp/osm-overpass-mcp
+```
+
+Działa przez stdio lub Streamable HTTP, a `OVERPASS_ENDPOINT` kieruje go na inną instancję Overpass API.
+
+## Przykładowe prompty
+
+W Claude Code wpisz `/mcp__overpass__find-pharmacies`, `/mcp__overpass__map-buildings` lub
+`/mcp__overpass__count-restaurants`. Każdy uruchamia gotowe zapytanie dla centrum Warszawy.
+
+## Dokumentacja i kod źródłowy
+
++ [Dokumentacja](https://gander-mcp.github.io/osm-overpass-mcp/)
 + [gander-mcp/osm-overpass-mcp](https://github.com/gander-mcp/osm-overpass-mcp) (AGPL-3.0)

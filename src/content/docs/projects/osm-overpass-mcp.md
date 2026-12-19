@@ -10,17 +10,37 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that sits bet
 because direct connections from AI are rejected. It exposes a single tool, `overpass_query`: an agent sends an
 Overpass QL query and gets back the raw response or a GeoJSON `FeatureCollection`.
 
-When Overpass rate limits a request, the server waits and retries before it returns an error.
+When Overpass is busy (HTTP 429, 502 or 504), the server waits and retries before it returns an error.
+Results over 200,000 characters are refused.
 It has no user interface, so you need an MCP client such as Claude Code.
 
-## Installation
+## Public server
 
-Add the server to Claude Code:
+No installation needed. Add the public server to Claude Code:
 
 ```bash
-claude mcp add --transport stdio osm-overpass -- npx -y @gander-mcp/osm-overpass-mcp
+claude mcp add --transport http overpass https://osm-overpass-mcp.gander.tools/mcp
 ```
 
-## Source code
+Other MCP clients use the URL `https://osm-overpass-mcp.gander.tools/mcp`. The server has no authentication and no availability
+guarantee. Your queries pass through it, so do not put private data in them.
 
+## Local installation
+
+To run the server on your own computer (Node.js 26 or newer, or Bun with `bunx --bun` instead of `npx -y`):
+
+```bash
+claude mcp add overpass -- npx -y @gander-mcp/osm-overpass-mcp
+```
+
+It works over stdio or Streamable HTTP, and `OVERPASS_ENDPOINT` points it at another Overpass API instance.
+
+## Example prompts
+
+In Claude Code, type `/mcp__overpass__find-pharmacies`, `/mcp__overpass__map-buildings` or
+`/mcp__overpass__count-restaurants`. Each one runs a ready query for central Warsaw.
+
+## Documentation and source code
+
++ [Documentation](https://gander-mcp.github.io/osm-overpass-mcp/)
 + [gander-mcp/osm-overpass-mcp](https://github.com/gander-mcp/osm-overpass-mcp) (AGPL-3.0)
