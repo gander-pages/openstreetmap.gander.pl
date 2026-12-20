@@ -13,7 +13,22 @@ albo `FeatureCollection` w formacie GeoJSON.
 
 Gdy Overpass jest przeciążony (HTTP 429, 502 lub 504), serwer czeka i ponawia próbę, zanim zwróci błąd.
 Wyniki dłuższe niż 200 000 znaków są odrzucane.
-Nie ma interfejsu użytkownika, więc potrzebny jest klient MCP, np. Claude Code.
+Potrzebny jest klient MCP, np. claude.ai, Claude Desktop lub Claude Code.
+
+## Podgląd na mapie
+
+W klientach obsługujących [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview), takich jak claude.ai
+i Claude Desktop, wyniki można zobaczyć na mapie. Zapytanie musi mieć `[out:json]` i zwracać geometrię. Wybierz
+obiekt, aby zobaczyć jego tagi. Inne klienty, np. Claude Code, dostają wynik tekstowy.
+
+Zrzuty ekranu poniżej pokazują claude.ai odpowiadający na pytanie „znajdź apteki całodobowe na Saskiej Kępie”.
+
+![Rozmowa w claude.ai: pytanie, wywołanie narzędzia Overpass query z mapą otwartą w osobnym panelu i odpowiedź wskazująca jedną aptekę całodobową](../../../../assets/osm-overpass-mcp-chat.png)
+
+![Podgląd na mapie: apteki zaznaczone na mapie OpenStreetMap w Warszawie i dymek z tagami wybranej, m.in. nazwą, adresem i godzinami otwarcia](../../../../assets/osm-overpass-mcp-map.png)
+
+Mapa pobiera biblioteki z `cdn.jsdelivr.net`, a kafelki z `tile.openstreetmap.org`. Te żądania wysyła Twój klient,
+więc obie usługi widzą Twój adres IP, a serwer kafelków dowiaduje się, jaki obszar oglądasz.
 
 ## Publiczny serwer
 
