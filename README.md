@@ -88,10 +88,10 @@ Imagery © Mapillary contributors, [CC BY-SA 4.0](https://creativecommons.org/li
 
 ```bash
 npm run build
-npx wrangler deploy
+npm run deploy
 ```
 
-`wrangler.jsonc` attaches the Worker to `openstreetmap.gander.pl` as a custom domain. If that hostname already
+`cloudflare.config.ts` attaches the Worker to `openstreetmap.gander.pl` as a custom domain. If that hostname already
 has a DNS record, delete it before the first deploy.
 
 ### Redirect `osm.gander.pl`
@@ -122,13 +122,13 @@ Expected: status `301` and `location: https://openstreetmap.gander.pl/pl/mapilla
 `<head>` of every HTML page, including 404, on the production hostname only (`openstreetmap.gander.pl`):
 the tracker has no domain filter of its own.
 
-| Variable     | Value in `wrangler.jsonc`                 |
+| Variable     | Value in `cloudflare.config.ts`           |
 |--------------|-------------------------------------------|
 | `MEDAMA_SRC` | `https://medama.gander.tools/script.js`   |
 
 It is a runtime variable of the Worker, so the build does not see it. Without it no tracker is added.
-`keep_vars` keeps dashboard variables across deploys: the value can be removed from `wrangler.jsonc` and
-stay set in the Cloudflare dashboard.
+A deploy deletes plain-text dashboard variables (there is no `keep_vars`): keep a value that is not in
+`cloudflare.config.ts` as a secret.
 
 The session recorder (`https://mws03-53341.wykr.es/recorder.js`, `RECORDER_TAG` in `worker/index.js`) is appended the same way, on the production hostname only. It needs no variable.
 
