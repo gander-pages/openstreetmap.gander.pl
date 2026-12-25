@@ -14,8 +14,8 @@
     "test": "node --test scripts/*.test.ts",
     "data": "node scripts/fetch-stats.ts",
     "mapillary": "node --env-file-if-exists=.env scripts/fetch-mapillary.ts",
-    "deploy:prod": "npm run build:shallow && cf-wrangler build && cf deploy --prebuilt",
-    "deploy:preview": "npm run build:shallow && CLOUDFLARE_PREVIEW_BUILD=true cf-wrangler build && cf previews deploy --prebuilt"
+    "deploy:prod": "cf-wrangler build && cf deploy --prebuilt",
+    "deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true cf-wrangler build && cf previews deploy --prebuilt"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
