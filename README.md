@@ -88,7 +88,7 @@ Imagery © Mapillary contributors, [CC BY-SA 4.0](https://creativecommons.org/li
 
 ```bash
 npm run build
-npm run deploy
+npm run deploy:prod
 ```
 
 `cloudflare.config.ts` attaches the Worker to `openstreetmap.gander.pl` as a custom domain. If that hostname already
